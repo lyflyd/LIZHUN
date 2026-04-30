@@ -1,57 +1,144 @@
 ---
-import { getCollection } from "astro:content";
-import { Picture } from "astro:assets";
-import Layout from "@/layouts/Layout.astro";
-import Container from "@/components/container.astro";
-import Sectionhead from "@/components/sectionhead.astro";
+export const prerender = true;
+import BaseLayout from '@layout/BaseLayout.astro';
+import Button from '@ui/Button.astro';
+import { getLocaleFromPath, getTranslations, localizePath } from '@utils/i18n';
 
-// Filter team entries with 'draft: false' & date before current date
-const publishedTeamMembers = await getCollection("team", ({ data }) => {
-  return !data.draft && data.publishDate < new Date();
-});
+const currentLang = getLocaleFromPath(Astro.url.pathname);
+// const t = getTranslations(currentLang);
+
+const values = [
+  { title: 'Customer-Driven', description: 'We place customer satisfaction at the core of our mission.' },
+  { title: 'Leadership', description: 'Leading the industry with innovative solutions.' },
+  { title: 'Operational Agility', description: 'Fast turnaround and flexible production capabilities.' },
+  { title: 'Passionate Teamwork', description: 'Dedicated team working together for excellence.' },
+  { title: 'Strive For Excellence', description: 'Continuous improvement in quality and service.' },
+  { title: 'Continuous Improvement', description: 'Always optimizing our processes and capabilities.' },
+  { title: 'Innovation Drive', description: 'Embracing new technologies and methodologies.' },
+  { title: 'Long-Term Partnership', description: 'Building lasting relationships with our clients.' },
+  { title: 'Global Vision', description: 'Serving clients across 20+ countries worldwide.' },
+];
+
+const certifications = [
+  { name: 'ISO 9001:2015', description: 'Quality Management System' },
+  { name: 'ISO 13485:2016', description: 'Medical Device Quality Management' },
+];
+
+const seo = {
+  title: currentLang === 'zh' ? '关于我们 - ZhuHai LIZHUN' : 'About Us - ZhuHai LIZHUN',
+  description: currentLang === 'zh' 
+    ? '了解ZhuHai LIZHUN，一家总部位于中国广东省中山市的全球精密制造合作伙伴。'
+    : 'Learn about ZhuHai LIZHUN, a trusted global precision manufacturing partner based in Zhongshan, Guangdong, China.',
+};
 ---
 
-<Layout title="About">
-  <Container>
-    <Sectionhead>
-      <Fragment slot="title">About</Fragment>
-      <Fragment slot="desc">We are a small passionate team.</Fragment>
-    </Sectionhead>
-
-    <div class="flex flex-col gap-3 mx-auto max-w-4xl mt-16">
-      <h2 class="font-bold text-3xl text-gray-800">
-        Empowering the world with Astro.
-      </h2>
-      <p class="text-lg leading-relaxed text-slate-500">
-        We're a multi-cultural team from around the world! We come from diverse
-        backgrounds, bringing different personalities, experiences and skills to
-        the job. This is what makes our team so special.
-      </p>
+<BaseLayout seo={seo}>
+  <section class="bg-slate-900 py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          {currentLang === 'zh' ? '关于 ZhuHai LIZHUN' : 'About ZhuHai LIZHUN'}
+        </h1>
+        <p class="mt-6 text-lg text-slate-300">
+          {currentLang === 'zh' ? '自2014年以来，您值得信赖的精密制造合作伙伴。' : 'Your trusted partner in precision manufacturing since 2014.'}
+        </p>
+      </div>
     </div>
-    <div class="grid md:grid-cols-3 gap-10 mx-auto max-w-4xl mt-12">
-      {
-        publishedTeamMembers.map((teamMemberEntry) => (
-          <div class="group">
-            <div class="w-full aspect-square">
-              <Picture
-                src={teamMemberEntry.data.avatar.src}
-                alt={teamMemberEntry.data.avatar.alt}
-                sizes="(max-width: 800px) 100vw, 400px"
-                width={400}
-                height={400}
-                class="w-full rounded-sm transition group-hover:-translate-y-1 group-hover:shadow-xl bg-white object-cover object-center aspect-square"
-              />
-            </div>
+  </section>
 
-            <div class="mt-4 text-center">
-              <h2 class="text-lg text-gray-800">{teamMemberEntry.data.name}</h2>
-              <h3 class="text-sm text-slate-500">
-                {teamMemberEntry.data.title}
-              </h3>
-            </div>
+  <section class="py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+        <div>
+          <div class="aspect-[4/3] overflow-hidden rounded-2xl">
+            <img src="/images/factory.jpg" alt="ZhuHai LIZHUN Factory" class="h-full w-full object-cover" />
           </div>
-        ))
-      }
+        </div>
+
+        <div>
+          <h2 class="text-3xl font-bold tracking-tight text-slate-900">
+            {currentLang === 'zh' ? '我们的故事' : 'Our Story'}
+          </h2>
+          <p class="mt-6 text-lg text-slate-600">
+            {currentLang === 'zh' 
+              ? 'ZhuHai LIZHUN成立于2014年，已从一个小型加工车间发展成为一家综合性精密制造合作伙伴，为20多个国家的客户提供服务。总部位于广东省中山市——珠江三角洲制造业中心——我们利用该地区成熟的工业生态系统，提供无与伦比的生产支持。'
+              : 'Founded in 2014, ZhuHai LIZHUN has grown from a small machining workshop to a comprehensive precision manufacturing partner serving clients across 20+ countries. Based in Zhongshan, Guangdong - the heart of the Pearl River Delta manufacturing hub - we leverage the region\'s mature industrial ecosystem to deliver unparalleled production support.'}
+          </p>
+          <p class="mt-4 text-lg text-slate-600">
+            {currentLang === 'zh'
+              ? '我们的先进设施通过ISO 9001:2015和ISO 13485:2016认证，满足医疗、生物技术、机器人和汽车行业严格的质量要求。我们专注于数控加工、钣金制造和注塑成型。'
+              : 'Our state-of-the-art facilities are certified to ISO 9001:2015 and ISO 13485:2016, meeting the stringent quality demands of medical, biotech, robotics, and automotive sectors. We specialize in CNC machining, sheet metal fabrication, and injection molding.'}
+          </p>
+        </div>
+      </div>
     </div>
-  </Container>
-</Layout>
+  </section>
+
+  <section class="bg-slate-50 py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h2 class="text-3xl font-bold tracking-tight text-slate-900">
+          {currentLang === 'zh' ? '我们的使命' : 'Our Mission'}
+        </h2>
+        <p class="mt-4 text-lg text-slate-600 max-w-3xl mx-auto">
+          {currentLang === 'zh'
+            ? '通过快速沟通和快速周转，为全球客户提供高质量、高性价比的定制零件。我们通过工艺、效率和以客户为中心的服务确保客户满意。'
+            : 'Deliver high-quality, cost-effective custom parts via fast communication and rapid turnaround for global clients. We ensure customer satisfaction through craftsmanship, efficiency, and client-centric service.'}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold tracking-tight text-slate-900">
+          {currentLang === 'zh' ? '我们的核心价值观' : 'Our Core Values'}
+        </h2>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {values.map(value => (
+          <div class="rounded-xl bg-white p-6 shadow-sm border border-slate-200">
+            <h3 class="text-lg font-semibold text-blue-800">{value.title}</h3>
+            <p class="mt-2 text-slate-600">{value.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-blue-900 py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h2 class="text-3xl font-bold tracking-tight text-white">
+          {currentLang === 'zh' ? '认证' : 'Certifications'}
+        </h2>
+        <div class="mt-8 flex flex-wrap justify-center gap-6">
+          {certifications.map(cert => (
+            <div class="rounded-xl bg-white/10 px-8 py-6 backdrop-blur">
+              <h3 class="text-xl font-bold text-white">{cert.name}</h3>
+              <p class="mt-2 text-blue-100">{cert.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-bold tracking-tight text-slate-900">
+        {currentLang === 'zh' ? '准备好与我们合作了吗？' : 'Ready to Work With Us?'}
+      </h2>
+      <p class="mt-4 text-lg text-slate-600">
+        {currentLang === 'zh' ? '在24小时内获取报价，立即开始您的项目。' : 'Get a quote within 24 hours and start your project today.'}
+      </p>
+      <div class="mt-8">
+        <Button href={localizePath('/contact', currentLang)} variant="primary" className="text-lg px-8 py-3">
+          {currentLang === 'zh' ? '获取报价' : 'Get A Quote'}
+        </Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

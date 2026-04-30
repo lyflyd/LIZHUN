@@ -1,0 +1,53 @@
+---
+import { getLocaleFromPath, getTranslations } from '@utils/i18n';
+
+const currentPath = Astro.url.pathname;
+const currentLang = getLocaleFromPath(currentPath);
+const t = getTranslations(currentLang);
+
+// Build paths for both languages
+const pathWithoutLang = currentPath.replace(/^\/(en|zh)/, '') || '/';
+const enPath = pathWithoutLang;
+const zhPath = `/zh${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
+---
+
+<div class="relative">
+  <button 
+    type="button" 
+    class="flex items-center gap-1 text-sm font-medium text-slate-700 hover:text-blue-700 transition-colors"
+    onclick="document.getElementById('langDropdown').classList.toggle('hidden')"
+  >
+    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+    </svg>
+    <span>{currentLang === 'en' ? 'EN' : '中文'}</span>
+    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+    </svg>
+  </button>
+
+  <div id="langDropdown" class="hidden absolute right-0 mt-2 w-32 rounded-lg bg-white shadow-lg ring-1 ring-black ring-opacity-5 z-50">
+    <a 
+      href={enPath}
+      class={`block px-4 py-2 text-sm first:rounded-t-lg last:rounded-b-lg ${currentLang === 'en' ? 'bg-blue-50 text-blue-700 font-medium' : 'text-slate-700 hover:bg-slate-100'}`}
+    >
+      English
+    </a>
+    <a 
+      href={zhPath}
+      class={`block px-4 py-2 text-sm first:rounded-t-lg last:rounded-b-lg ${currentLang === 'zh' ? 'bg-blue-50 text-blue-700 font-medium' : 'text-slate-700 hover:bg-slate-100'}`}
+    >
+      中文
+    </a>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const dropdown = document.getElementById('langDropdown');
+    const button = (e.target as HTMLElement).closest('button');
+    if (!button || !button.querySelector('svg')) {
+      dropdown?.classList.add('hidden');
+    }
+  });
+</script>

@@ -1,0 +1,90 @@
+---
+import { getLocaleFromPath, getTranslations, localizePath } from '@utils/i18n';
+
+const currentPath = Astro.url.pathname;
+const currentLang = getLocaleFromPath(currentPath);
+const t = getTranslations(currentLang);
+
+const companyName = 'ZhuHai LIZHUN';
+const copyrightYear = new Date().getFullYear();
+
+const capabilities = [
+  { label: 'CNC Machining', href: localizePath('/cnc-machining', currentLang) },
+  { label: 'Sheet Metal', href: localizePath('/sheet-metal', currentLang) },
+  { label: 'Injection Molding', href: localizePath('/injection-molding', currentLang) },
+  { label: 'Post Finishing', href: localizePath('/post-finishing', currentLang) },
+];
+
+const aboutLinks = [
+  { label: t.footer.about, href: localizePath('/about', currentLang) },
+  { label: 'FAQ', href: localizePath('/faq', currentLang) },
+  { label: 'Terms & Conditions', href: localizePath('/terms', currentLang) },
+];
+
+const socialLinks = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/marigold-rapid' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@marigold_rapid' },
+  { label: 'Instagram', href: 'https://www.instagram.com/marigoldrapid/' },
+];
+---
+
+<footer class="bg-slate-900 text-white">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="col-span-2 lg:col-span-1">
+        <a href={localizePath('/', currentLang)} class="flex items-center gap-2 text-xl font-bold">
+          <svg class="h-8 w-8" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="4" fill="#1e40af"/>
+            <path d="M8 20h16M8 16h12M8 12h8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>ZhuHai LIZHUN</span>
+        </a>
+        <p class="mt-4 text-sm text-slate-400">
+          {t.footer.description}
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-300">{t.footer.capabilities}</h3>
+        <ul class="mt-4 space-y-2">
+          {capabilities.map(link => (
+            <li>
+              <a href={link.href} class="text-sm text-slate-400 hover:text-white transition-colors">{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-300">{t.footer.about}</h3>
+        <ul class="mt-4 space-y-2">
+          {aboutLinks.map(link => (
+            <li>
+              <a href={link.href} class="text-sm text-slate-400 hover:text-white transition-colors">{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-300">{t.footer.connect}</h3>
+        <ul class="mt-4 space-y-2">
+          {socialLinks.map(link => (
+            <li>
+              <a href={link.href} target="_blank" rel="noopener noreferrer" class="text-sm text-slate-400 hover:text-white transition-colors">{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 border-t border-slate-800 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p class="text-sm text-slate-500">
+        &copy; {copyrightYear} {companyName}. {t.footer.rights}
+      </p>
+      <p class="text-sm text-slate-500">
+        {t.footer.certified}
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,50 @@
+---
+import Button from '@ui/Button.astro';
+import { getLocaleFromPath, getTranslations, localizePath } from '@utils/i18n';
+
+const currentLang = getLocaleFromPath(Astro.url.pathname);
+const t = getTranslations(currentLang);
+---
+
+<section class="bg-slate-50 py-16 sm:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+      <div>
+        <div class="aspect-[4/3] overflow-hidden rounded-2xl">
+          <img src="/images/factory.jpg" alt="ZhuHai LIZHUN Factory" class="h-full w-full object-cover" />
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          {t.company.title}
+        </h2>
+        <p class="mt-6 text-lg leading-8 text-slate-600">
+          {t.company.description1}
+        </p>
+        <p class="mt-4 text-lg leading-8 text-slate-600">
+          {t.company.description2}
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-4">
+          <div class="flex items-center gap-2">
+            <svg class="h-5 w-5 text-orange-600" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            <span class="text-sm font-medium text-slate-700">{t.company.iso9001}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="h-5 w-5 text-orange-600" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            <span class="text-sm font-medium text-slate-700">{t.company.iso13485}</span>
+          </div>
+        </div>
+
+        <div class="mt-8">
+          <Button href={localizePath('/about', currentLang)} variant="secondary">{t.company.learnMore}</Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

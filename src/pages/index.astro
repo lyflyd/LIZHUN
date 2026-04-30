@@ -1,17 +1,34 @@
 ---
-import Container from "@/components/container.astro";
-import Cta from "@/components/cta.astro";
-import Features from "@/components/features.astro";
-import Hero from "@/components/hero.astro";
-import Logos from "@/components/logos.astro";
-import Layout from "@/layouts/Layout.astro";
+export const prerender = true;
+import BaseLayout from '@layout/BaseLayout.astro';
+import Hero from '@sections/HeroSection.astro';
+import ServicesSection from '@sections/ServicesSection.astro';
+import CompanyIntro from '@sections/CompanyIntro.astro';
+import ProcessSteps from '@sections/ProcessSteps.astro';
+import Testimonials from '@sections/Testimonials.astro';
+import MaterialsSection from '@sections/MaterialsSection.astro';
+import ContactSection from '@sections/ContactSection.astro';
+import { getLocaleFromPath, getTranslations } from '@utils/i18n';
+
+const currentLang = getLocaleFromPath(Astro.url.pathname);
+// const t = getTranslations(currentLang);
+
+const seo = {
+  title: currentLang === 'zh' 
+    ? 'ZhuHai LIZHUN - 精密制造解决方案'
+    : 'ZhuHai LIZHUN - Precision Manufacturing Solutions',
+  description: currentLang === 'zh'
+    ? '一站式定制加工工厂，提供生物技术、骨科器械、汽车零部件和机器人领域的精密制造。ISO 9001:2015 & ISO 13485:2016 认证。24小时内获取报价。'
+    : 'Your One-Stop Custom Machining Factory for Precision Manufacturing in Biotech, Orthopedic Devices, Automotive Parts, and Robotics. ISO 9001:2015 & ISO 13485:2016 Certified. Get a quote within 24 hours.',
+};
 ---
 
-<Layout title="">
-  <Container>
-    <Hero />
-    <Features />
-    <Logos />
-    <Cta />
-  </Container>
-</Layout>
+<BaseLayout seo={seo}>
+  <Hero />
+  <ServicesSection />
+  <CompanyIntro />
+  <ProcessSteps />
+  <Testimonials />
+  <MaterialsSection />
+  <ContactSection />
+</BaseLayout>

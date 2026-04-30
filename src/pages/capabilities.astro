@@ -1,0 +1,104 @@
+---
+export const prerender = true;
+import BaseLayout from '@layout/BaseLayout.astro';
+import Button from '@ui/Button.astro';
+import { getLocaleFromPath, getTranslations, localizePath } from '@utils/i18n';
+
+const currentLang = getLocaleFromPath(Astro.url.pathname);
+// const t = getTranslations(currentLang);
+
+const capabilities = [
+  {
+    title: currentLang === 'zh' ? '数控加工' : 'CNC Machining',
+    description: currentLang === 'zh' 
+      ? '我们的数控加工服务提供高精度零件，公差严格。我们专注于复杂几何形状和原型制作。'
+      : 'Our CNC machining services deliver high-precision parts with tight tolerances. We specialize in complex geometries and prototypes.',
+    features: currentLang === 'zh' 
+      ? ['3轴、4轴和5轴加工', '公差高达±0.005mm', '材料：铝、钢、钛、塑料', '1-7天快速原型制作']
+      : ['3-axis, 4-axis, and 5-axis machining', 'Tolerance up to ±0.005mm', 'Materials: Aluminum, Steel, Titanium, Plastics', 'Rapid prototyping in 1-7 days'],
+    image: '/images/cnc-machining.jpg',
+  },
+  {
+    title: currentLang === 'zh' ? '钣金制造' : 'Sheet Metal Fabrication',
+    description: currentLang === 'zh'
+      ? '从激光切割到弯曲和焊接，我们为您的项目提供全面的钣金解决方案。'
+      : 'From laser cutting to bending and welding, we provide comprehensive sheet metal solutions for your projects.',
+    features: currentLang === 'zh'
+      ? ['激光切割厚度达25mm', '数控弯曲和成型', '焊接：TIG、MIG、点焊', '表面处理：粉末涂层、阳极氧化']
+      : ['Laser cutting up to 25mm thickness', 'CNC bending and forming', 'Welding: TIG, MIG, Spot welding', 'Surface finishing: Powder coating, Anodizing'],
+    image: '/images/sheet-metal.jpg',
+  },
+  {
+    title: currentLang === 'zh' ? '注塑成型' : 'Injection Molding',
+    description: currentLang === 'zh'
+      ? '采用精密模具和质量控制系统进行大批量塑料零件生产。'
+      : 'High-volume plastic parts production with precision molds and quality control systems.',
+    features: currentLang === 'zh'
+      ? ['原型到10k+批量生产', '多腔模具', '包覆成型和嵌件成型', '材料：ABS、PC、PEEK、尼龙等']
+      : ['Prototype to 10k+ volume production', 'Multi-cavity molds', 'Overmolding and insert molding', 'Materials: ABS, PC, PEEK, Nylon, etc.'],
+    image: '/images/injection-molding.jpg',
+  },
+];
+
+const seo = {
+  title: currentLang === 'zh' ? '服务能力 - ZhuHai LIZHUN' : 'Capabilities - ZhuHai LIZHUN',
+  description: currentLang === 'zh'
+    ? '探索我们的精密制造能力，包括数控加工、钣金制造和注塑成型服务。'
+    : 'Explore our precision manufacturing capabilities including CNC machining, sheet metal fabrication, and injection molding services.',
+};
+---
+
+<BaseLayout seo={seo}>
+  <section class="bg-slate-900 py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          {currentLang === 'zh' ? '我们的服务能力' : 'Our Capabilities'}
+        </h1>
+        <p class="mt-6 text-lg text-slate-300">
+          {currentLang === 'zh' 
+            ? '为生物技术、医疗、汽车和机器人行业提供精密制造解决方案。'
+            : 'Precision manufacturing solutions for biotech, medical, automotive, and robotics industries.'}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="space-y-24">
+        {capabilities.map((cap, index) => (
+          <div class={`grid gap-12 lg:grid-cols-2 lg:items-center ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}>
+            <div class={index % 2 === 1 ? 'lg:order-2' : ''}>
+              <div class="aspect-[4/3] overflow-hidden rounded-2xl">
+                <img src={cap.image} alt={cap.title} class="h-full w-full object-cover" />
+              </div>
+            </div>
+            
+            <div class={index % 2 === 1 ? 'lg:order-1' : ''}>
+              <h2 class="text-3xl font-bold tracking-tight text-slate-900">{cap.title}</h2>
+              <p class="mt-4 text-lg text-slate-600">{cap.description}</p>
+              
+              <ul class="mt-8 space-y-3">
+                {cap.features.map(feature => (
+                  <li class="flex items-start gap-3">
+                    <svg class="mt-1 h-5 w-5 flex-shrink-0 text-orange-600" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                    </svg>
+                    <span class="text-slate-700">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="mt-8">
+                <Button href={localizePath('/contact', currentLang)} variant="primary">
+                  {currentLang === 'zh' ? '获取报价' : 'Get A Quote'}
+                </Button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

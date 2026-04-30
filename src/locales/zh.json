@@ -1,0 +1,94 @@
+{
+  "nav": {
+    "home": "首页",
+    "about": "关于我们",
+    "contact": "联系我们",
+    "services": "服务",
+    "capabilities": "服务能力",
+    "getQuote": "获取报价"
+  },
+  "hero": {
+    "title": "一站式定制加工工厂",
+    "subtitle": "生物技术、骨科器械、汽车零部件和机器人领域的精密制造。ISO认证质量保证和高效生产解决方案。",
+    "cta": "上传CAD → 获取报价",
+    "learnMore": "了解更多"
+  },
+  "services": {
+    "title": "主要制造服务",
+    "cnc": {
+      "title": "数控加工",
+      "description": "高精度数控加工服务，适用于复杂零件和原型。"
+    },
+    "sheetMetal": {
+      "title": "钣金加工",
+      "description": "定制钣金加工，具备激光切割和折弯能力。"
+    },
+    "injection": {
+      "title": "注塑成型",
+      "description": "大批量生产的塑料注塑成型服务。"
+    },
+    "startQuote": "开始报价"
+  },
+  "company": {
+    "title": "公司介绍",
+    "description1": "作为全球精密制造合作伙伴，ZhuHai LIZHUN提供从原型到小批量生产的端到端解决方案。总部位于广东中山——珠江三角洲制造业中心。",
+    "description2": "通过ISO 9001:2015和ISO 13485:2016认证，我们的先进设施满足医疗、生物技术、机器人和汽车行业的严格质量要求。",
+    "iso9001": "ISO 9001:2015",
+    "iso13485": "ISO 13485:2016",
+    "learnMore": "了解更多关于我们"
+  },
+  "process": {
+    "title": "四步轻松获取原型",
+    "step1": {
+      "title": "提交询价",
+      "description": "通过在线表单或电子邮件提交您的询价。"
+    },
+    "step2": {
+      "title": "获取报价",
+      "description": "在1-24小时内收到详细报价，含免费DFM。"
+    },
+    "step3": {
+      "title": "确认订单",
+      "description": "确认订单后，我们将开始生产。"
+    },
+    "step4": {
+      "title": "收到货物",
+      "description": "从Marigold工厂发货后2-4天通过DHL收到零件。"
+    },
+    "cta": "开始您的定制订单"
+  },
+  "testimonials": {
+    "title": "客户评价",
+    "subtitle": "在ZhuHai LIZHUN，客户卓越是我们一切工作的驱动力。"
+  },
+  "materials": {
+    "title": "材料选项",
+    "subtitle": "我们使用多种材料来满足您的特定要求。"
+  },
+  "contact": {
+    "title": "联系我们",
+    "subtitle": "与我们的团队联系，获取免费报价或讨论您的项目需求。",
+    "address": "地址",
+    "email": "邮箱",
+    "phone": "电话",
+    "form": {
+      "title": "给我们留言",
+      "name": "姓名",
+      "company": "公司",
+      "message": "留言",
+      "submit": "立即提交"
+    }
+  },
+  "footer": {
+    "description": "一站式定制加工工厂，提供精密制造服务。",
+    "capabilities": "服务能力",
+    "about": "关于",
+    "connect": "联系我们",
+    "rights": "版权所有。",
+    "certified": "ISO 9001:2015 & ISO 13485:2016 认证"
+  },
+  "language": {
+    "english": "English",
+    "chinese": "中文"
+  }
+}

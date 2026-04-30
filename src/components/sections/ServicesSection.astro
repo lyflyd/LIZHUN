@@ -1,0 +1,61 @@
+---
+import { getLocaleFromPath, getTranslations, localizePath } from '@utils/i18n';
+
+const currentLang = getLocaleFromPath(Astro.url.pathname);
+const t = getTranslations(currentLang);
+
+const services = [
+  {
+    title: t.services.cnc.title,
+    description: t.services.cnc.description,
+    image: '/images/cnc-machining.jpg',
+    href: localizePath('/cnc-machining', currentLang),
+  },
+  {
+    title: t.services.sheetMetal.title,
+    description: t.services.sheetMetal.description,
+    image: '/images/sheet-metal.jpg',
+    href: localizePath('/sheet-metal', currentLang),
+  },
+  {
+    title: t.services.injection.title,
+    description: t.services.injection.description,
+    image: '/images/injection-molding.jpg',
+    href: localizePath('/injection-molding', currentLang),
+  },
+];
+---
+
+<section class="bg-white py-16 sm:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="text-center">
+      <h2 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+        {t.services.title}
+      </h2>
+    </div>
+
+    <div class="mt-8 sm:mt-12 grid gap-6 sm:gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((service) => (
+        <a href={service.href} class="group relative overflow-hidden rounded-2xl bg-slate-50 shadow-sm transition-all hover:shadow-lg">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src={service.image} alt={service.title} class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+          </div>
+          <div class="p-4 sm:p-6">
+            <h3 class="text-lg sm:text-xl font-semibold text-slate-900 group-hover:text-blue-700">
+              {service.title}
+            </h3>
+            <p class="mt-2 text-sm sm:text-base text-slate-600">
+              {service.description}
+            </p>
+            <div class="mt-4 flex items-center text-sm font-medium text-orange-600">
+              {t.services.startQuote}
+              <svg class="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

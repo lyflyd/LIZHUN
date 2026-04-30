@@ -1,0 +1,94 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "contact": "Contact Us",
+    "services": "Services",
+    "capabilities": "Capabilities",
+    "getQuote": "Get A Quote"
+  },
+  "hero": {
+    "title": "Your One-Stop Custom Machining Factory",
+    "subtitle": "Precision Manufacturing in Biotech, Orthopedic Devices, Automotive Parts, and Robotics. ISO Certified Quality Assurance and Efficient Production Solutions.",
+    "cta": "Upload CAD → Get Quote",
+    "learnMore": "Learn more"
+  },
+  "services": {
+    "title": "Our Main Manufacturing Services",
+    "cnc": {
+      "title": "CNC Machining",
+      "description": "High-precision CNC machining services for complex parts and prototypes."
+    },
+    "sheetMetal": {
+      "title": "Sheet Metal",
+      "description": "Custom sheet metal fabrication with laser cutting and bending capabilities."
+    },
+    "injection": {
+      "title": "Injection Molding",
+      "description": "Plastic injection molding for high-volume production runs."
+    },
+    "startQuote": "Start A Quote"
+  },
+  "company": {
+    "title": "Company Introduction",
+    "description1": "As a trusted global precision manufacturing partner, ZhuHai LIZHUN delivers end-to-end solutions from prototyping to low-volume production. Based in Zhongshan, Guangdong - core of the Pearl River Delta manufacturing hub.",
+    "description2": "Certified to ISO 9001:2015 and ISO 13485:2016, our state-of-the-art facilities meet stringent quality demands in medical, biotech, robotics, and automotive sectors.",
+    "iso9001": "ISO 9001:2015",
+    "iso13485": "ISO 13485:2016",
+    "learnMore": "Learn More About Us"
+  },
+  "process": {
+    "title": "Four Simple Steps To Get Your Prototypes Delivered",
+    "step1": {
+      "title": "Submit Your RFQ",
+      "description": "Submit your RFQ through our online form or via email."
+    },
+    "step2": {
+      "title": "Get Our Quote",
+      "description": "Receive a detailed quotation within 1-24 hours with free DFM."
+    },
+    "step3": {
+      "title": "Place Your Order",
+      "description": "Confirm your order, and we'll start production."
+    },
+    "step4": {
+      "title": "Receive Our Shipment",
+      "description": "Receive your parts from DHL after 2-4 days of shipping."
+    },
+    "cta": "Start Your Custom Order"
+  },
+  "testimonials": {
+    "title": "Our Customer Testimonials",
+    "subtitle": "At ZhuHai LIZHUN, customer excellence drives everything we do."
+  },
+  "materials": {
+    "title": "Materials Options",
+    "subtitle": "We work with a wide range of materials to meet your specific requirements."
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "Get in touch with our team for a free quote or to discuss your project requirements.",
+    "address": "Address",
+    "email": "Email",
+    "phone": "Phone",
+    "form": {
+      "title": "Send us a message",
+      "name": "Name",
+      "company": "Company",
+      "message": "Message",
+      "submit": "Submit Now"
+    }
+  },
+  "footer": {
+    "description": "Your One-Stop Custom Machining Factory for Precision Manufacturing.",
+    "capabilities": "Capabilities",
+    "about": "About",
+    "connect": "Connect",
+    "rights": "All rights reserved.",
+    "certified": "ISO 9001:2015 & ISO 13485:2016 Certified"
+  },
+  "language": {
+    "english": "English",
+    "chinese": "中文"
+  }
+}
